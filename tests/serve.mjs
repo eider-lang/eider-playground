@@ -2,8 +2,8 @@
 //   node tests/serve.mjs [port]      (default 8117)
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { join, extname, dirname, normalize } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join, extname, dirname, posix } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(dirname(fileURLToPath(import.meta.url))), 'site')
 const TYPES = {
@@ -13,7 +13,7 @@ const TYPES = {
 
 export function serve(port = 0) {
   const server = createServer(async (req, res) => {
-    let path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname))
+    let path = posix.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname))
     if (path.endsWith('/')) path += 'index.html'
     try {
       const body = await readFile(join(root, path))
@@ -26,7 +26,7 @@ export function serve(port = 0) {
   return new Promise((ok) => server.listen(port, '127.0.0.1', () => ok(server)))
 }
 
-if (import.meta.url === 'file://' + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const server = await serve(Number(process.argv[2] ?? 8117))
   console.log('http://127.0.0.1:' + server.address().port + '/')
 }
