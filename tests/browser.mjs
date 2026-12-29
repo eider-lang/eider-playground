@@ -39,6 +39,10 @@ await page.click('#check')
 await settled(/does not compile/)
 assert.match(await page.textContent('#output'), /E0110.*main\.ei:2:11/s)
 assert.equal(await page.textContent('#gutter'), '1\n2\n3\n4')
+const tricky = 'fn main() { // <b>&amp;\n    let s = "<i>\\"{1 < 2 && x}" / \'é\n}\n'
+await page.fill('#source', tricky)
+assert.equal(await page.textContent('#paint'), tricky, 'the colored text is the program, letter for letter')
+assert.equal(await page.locator('#paint .co').textContent(), '// <b>&amp;')
 
 await page.fill('#source', 'fn main() uses io {\nprint("shared")\n}\n')
 await page.click('#fmt')

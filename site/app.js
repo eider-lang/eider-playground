@@ -1,4 +1,5 @@
 import { encode, decode } from './share.js'
+import { color } from './color.js'
 
 const EXAMPLES = [
   ['hello', 'Hello'],
@@ -13,7 +14,7 @@ const RUN_LIMIT_MS = 15000
 const SAVED = 'eider-playground.source'
 
 const $ = (id) => document.getElementById(id)
-const source = $('source'), gutter = $('gutter'), output = $('output'), status = $('status')
+const source = $('source'), gutter = $('gutter'), paint = $('paint'), output = $('output'), status = $('status')
 const buttons = ['run', 'check', 'fmt'].map($)
 
 let worker, pending = null, nextId = 1, compilerReady = false, timer = 0
@@ -102,16 +103,24 @@ function setSource(text) {
   edited()
 }
 
+// The colored text lies under the transparent text of the textarea and moves with it.
+function scrolled() {
+  gutter.scrollTop = source.scrollTop
+  paint.style.transform = `translate(${-source.scrollLeft}px, ${-source.scrollTop}px)`
+}
+
 function edited() {
   const lines = source.value.split('\n').length
   if (gutter.childElementCount !== lines) {
     gutter.textContent = Array.from({ length: lines }, (_, i) => i + 1).join('\n')
   }
+  paint.innerHTML = color(source.value)
+  scrolled()
   try { localStorage.setItem(SAVED, source.value) } catch {}
 }
 
 source.addEventListener('input', edited)
-source.addEventListener('scroll', () => { gutter.scrollTop = source.scrollTop })
+source.addEventListener('scroll', scrolled)
 source.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
     ev.preventDefault()

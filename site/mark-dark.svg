@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Eider">
+<g transform="translate(1.02 3.84) scale(0.94)"><clipPath id="b6"><path d="M7 60C15 71 29 76 43 71C55 66 57 56 55 44C52 26 65 13 82 13C98 13 108 25 107 38C106 50 97 54 98 64C99 72 106 77 105 88C103 106 86 115 63 115C32 115 9 97 7 60Z"/></clipPath>
+<path d="M102 27C111 26 117 33 125 38C129 42 125 47 118 47C112 48 106 49 101 46C97 42 97 30 102 27Z" fill="#FFB020"/>
+<g clip-path="url(#b6)">
+<path d="M0 0H128V93H0Z" fill="#F3F1EA"/>
+<path d="M0 74C18 92 38 92 54 80C72 66 88 60 128 74V128H0Z" fill="#22B8A6"/>
+<path d="M0 92C20 108 42 108 60 96C78 84 92 80 128 92V128H0Z" fill="#5EEAD4"/>
+</g></g>
+</svg>

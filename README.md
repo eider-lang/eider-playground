@@ -67,6 +67,7 @@ The other examples in the menu are in [`site/examples/`](site/examples/): capabi
 - **Share** puts the program in the link's fragment (`#c=...`: deflate, then base64url). A
   browser never sends the fragment to a server, so a shared program is stored nowhere but in
   the link. `site/share.js`.
+- `site/color.js` colors the program: the colored text lies under a textarea whose own text is transparent.
 - The compiler works in a Web Worker (`site/worker.js`), so the page stays responsive.
 
 There is no build step beyond copying the compiler in.
@@ -92,4 +93,5 @@ The examples are `site/examples/*.ei`, listed in `site/app.js`. Each must run in
 
 ## License
 
-Copyright 2026 klxdev. Licensed under the [Apache License, Version 2.0](LICENSE).
+Copyright 2026 klxdev. Licensed under the [Apache License, Version 2.0](LICENSE). The fonts in
+`site/fonts/` (Outfit, Figtree, JetBrains Mono) are under the SIL Open Font License, which lies beside them.

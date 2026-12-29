@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eider playground</title>
 <meta name="description" content="Write, check and run Eider programs in the browser, and share them as a link.">
+<meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14202D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Eider <span>playground</span></h1>
+  <h1><a href="https://eider-lang.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="mark-dark.svg"><img src="mark.svg" alt="" width="40" height="40"></picture>Eider <span>playground</span></a></h1>
   <div class="tools">
     <button id="run" class="primary" title="Run the program (Ctrl+Enter)">Run</button>
     <button id="check" title="Type-check without running">Check</button>
@@ -19,12 +22,19 @@
       <select id="examples"><option value="">choose…</option></select>
     </label>
   </div>
-  <a class="source" href="https://github.com/eider-lang/eider-lang">Eider on GitHub</a>
+  <nav aria-label="Main">
+    <a href="https://eider-lang.github.io/docs/guide/getting-started.html">Docs</a>
+    <a href="https://eider-lang.github.io/registry/">Packages</a>
+    <a href="https://github.com/eider-lang/eider-lang">GitHub</a>
+  </nav>
 </header>
 <main>
   <section class="pane editor" aria-label="Program">
     <div class="gutter" id="gutter" aria-hidden="true">1</div>
-    <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Eider source"></textarea>
+    <div class="text">
+      <pre id="paint" aria-hidden="true"></pre>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Eider source"></textarea>
+    </div>
   </section>
   <section class="pane result" aria-label="Output">
     <div class="status" id="status" role="status">Loading the compiler…</div>
@@ -32,8 +42,8 @@
   </section>
 </main>
 <footer>
-  The compiler runs in this page; nothing you type is sent anywhere. Programs run in the compiler's
-  interpreter: <code>print</code> works, files, the network, the clock and floating point do not.
+  <p>The compiler runs in this page; nothing you type is sent anywhere. Programs run in the compiler's
+  interpreter: <code>print</code> works; files, the network, the clock and floating point do not.</p>
   <span id="version"></span>
 </footer>
 <script type="module" src="app.js"></script>
